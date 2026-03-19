@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raitha Bandhu — Farm Fresh & Rural Artisans Marketplace</title>
+  <meta name="description" content="Raitha Bandhu connects you directly with farmers and rural artisans. Buy fresh produce, organic foods, and handcrafted goods straight from the source." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="logo" onclick="scrollToTop()">
+    <div class="logo-icon">🌾</div>
+    <div class="logo-text">
+      <span class="logo-name">Raitha Bandhu</span>
+      <span class="logo-tagline">Farmer's Friend</span>
+    </div>
+  </div>
+
+  <ul class="nav-links">
+    <li><a onclick="showSection('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="showSection('marketplace')" id="nav-marketplace">Marketplace</a></li>
+    <li><a onclick="showSection('farmers')" id="nav-farmers">Farmers</a></li>
+    <li><a onclick="showSection('artisans')" id="nav-artisans">Artisans</a></li>
+    <li><a onclick="showModal('sell')">Sell with Us</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search products, farmers..." oninput="handleSearch()" />
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="btn btn-gold" onclick="showModal('login')" style="padding:9px 20px;font-size:13px;">Sign In</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="section-home">
+  <div class="hero-content">
+    <div class="hero-badge">🌱 &nbsp;100% Direct from Source</div>
+    <h1>From <span>Farm</span> &amp; Village to <span>Your</span> Table</h1>
+    <p>Raitha Bandhu bridges the gap between rural producers and urban markets. Buy farm-fresh produce and handcrafted artisan goods — straight from the hands that made them.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="showSection('marketplace')">🛒 Shop Now</button>
+      <button class="btn btn-white" onclick="showModal('sell')">🌾 Become a Seller</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <h3>2,400+</h3>
+        <p>Farmers & Artisans</p>
+      </div>
+      <div class="stat">
+        <h3>18K+</h3>
+        <p>Products Listed</p>
+      </div>
+      <div class="stat">
+        <h3>320+</h3>
+        <p>Villages Connected</p>
+      </div>
+      <div class="stat">
+        <h3>98%</h3>
+        <p>Happy Buyers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hero-card-img">🥬</div>
+        <h4>Organic Spinach</h4>
+        <div class="hero-card-price">₹45 / kg</div>
+        <div class="hero-card-seller">by Ramesh, Mysuru</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img">🏺</div>
+        <h4>Terracotta Pot</h4>
+        <div class="hero-card-price">₹320</div>
+        <div class="hero-card-seller">by Kamala Crafts</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img">🍯</div>
+        <h4>Wild Forest Honey</h4>
+        <div class="hero-card-price">₹280 / 500g</div>
+        <div class="hero-card-seller">by Giri Farms</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-img">🧵</div>
+        <h4>Handloom Saree</h4>
+        <div class="hero-card-price">₹1,850</div>
+        <div class="hero-card-seller">by Ilacal Weavers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES STRIP ============ -->
+<div class="categories-section" id="section-marketplace">
+  <div class="categories-scroll">
+    <div class="cat-pill active" onclick="filterCategory('all', this)"><span class="cat-emoji">🏪</span> All Products</div>
+    <div class="cat-pill" onclick="filterCategory('vegetables', this)"><span class="cat-emoji">🥦</span> Vegetables</div>
+    <div class="cat-pill" onclick="filterCategory('fruits', this)"><span class="cat-emoji">🍎</span> Fruits</div>
+    <div class="cat-pill" onclick="filterCategory('grains', this)"><span class="cat-emoji">🌾</span> Grains & Pulses</div>
+    <div class="cat-pill" onclick="filterCategory('dairy', this)"><span class="cat-emoji">🥛</span> Dairy</div>
+    <div class="cat-pill" onclick="filterCategory('honey', this)"><span class="cat-emoji">🍯</span> Honey & Herbs</div>
+    <div class="cat-pill" onclick="filterCategory('handicrafts', this)"><span class="cat-emoji">🏺</span> Handicrafts</div>
+    <div class="cat-pill" onclick="filterCategory('textiles', this)"><span class="cat-emoji">🧵</span> Textiles</div>
+    <div class="cat-pill" onclick="filterCategory('spices', this)"><span class="cat-emoji">🌶️</span> Spices</div>
+    <div class="cat-pill" onclick="filterCategory('woodcraft', this)"><span class="cat-emoji">🪵</span> Woodcraft</div>
+  </div>
+</div>
+
+<!-- ============ MARKETPLACE ============ -->
+<main class="main-content">
+  <div class="section-header">
+    <div class="section-title">
+      <h2 id="marketplaceTitle">🛒 All Products</h2>
+      <p id="marketplaceSubtitle">Fresh produce and handcrafted goods from 2,400+ rural sellers</p>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <span class="filter-label">⚙️ Filter:</span>
+    <div class="seller-toggle">
+      <button class="active" onclick="filterSeller('all', this)">All</button>
+      <button onclick="filterSeller('farmer', this)">🌾 Farmers</button>
+      <button onclick="filterSeller('artisan', this)">🎨 Artisans</button>
+    </div>
+    <select class="filter-select" onchange="filterSort(this.value)">
+      <option value="">Sort By</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="newest">Newest</option>
+    </select>
+    <select class="filter-select" onchange="filterLocation(this.value)">
+      <option value="">All Locations</option>
+      <option value="karnataka">Karnataka</option>
+      <option value="telangana">Telangana</option>
+      <option value="andhra">Andhra Pradesh</option>
+      <option value="maharashtra">Maharashtra</option>
+      <option value="tamilnadu">Tamil Nadu</option>
+    </select>
+    <select class="filter-select" onchange="filterPrice(this.value)">
+      <option value="">Any Price</option>
+      <option value="0-100">Under ₹100</option>
+      <option value="100-500">₹100 – ₹500</option>
+      <option value="500-2000">₹500 – ₹2,000</option>
+      <option value="2000+">Above ₹2,000</option>
+    </select>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Products rendered by JS -->
+  </div>
+</main>
+
+<!-- ============ BANNER STRIP ============ -->
+<div class="banner-section">
+  <div class="banner-grid">
+    <div class="banner-card farmers" data-emoji="🌾">
+      <h3>Are you a Farmer?</h3>
+      <p>List your produce and reach thousands of buyers directly. No middlemen. Better prices for you.</p>
+      <button class="btn btn-white" onclick="showModal('sell')">Join as Farmer →</button>
+    </div>
+    <div class="banner-card artisans" data-emoji="🏺">
+      <h3>Are you an Artisan?</h3>
+      <p>Showcase your handcrafted goods to urban buyers across India. Your craft deserves the spotlight.</p>
+      <button class="btn btn-white" onclick="showModal('sell')">Join as Artisan →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FEATURED SELLERS ============ -->
+<section class="sellers-section" id="section-farmers">
+  <div class="sellers-inner">
+    <div class="section-header">
+      <div class="section-title">
+        <h2>👨‍🌾 Meet Our Sellers</h2>
+        <p>Real people, real communities — growing and crafting with love</p>
+      </div>
+      <button class="btn btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3)">View All Sellers →</button>
+    </div>
+    <div class="sellers-grid" id="sellersGrid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-header">
+      <div class="section-title">
+        <h2>How Raitha Bandhu Works</h2>
+        <p>Simple, transparent, and fair for everyone</p>
+      </div>
+    </div>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num">🔍</div>
+        <h3>Browse</h3>
+        <p>Explore fresh produce and handcrafted goods from farmers and artisans across rural India.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">🛒</div>
+        <h3>Choose</h3>
+        <p>Add products to your cart. Each item shows you exactly who grew or made it, and where.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">💳</div>
+        <h3>Pay Safely</h3>
+        <p>Secure payment via UPI, cards, or cash on delivery. Your money goes directly to the seller.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">🚚</div>
+        <h3>Delivered</h3>
+        <p>Fresh products delivered to your door. Artisan goods shipped with care directly from the village.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="section-artisans">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🌾</div>
+        <div class="logo-text">
+          <span class="logo-name">Raitha Bandhu</span>
+          <span class="logo-tagline">Farmer's Friend</span>
+        </div>
+      </div>
+      <p>Connecting rural producers to urban markets. Empowering farmers and artisans across India, one sale at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <ul>
+        <li><a>Fresh Vegetables</a></li>
+        <li><a>Seasonal Fruits</a></li>
+        <li><a>Grains & Pulses</a></li>
+        <li><a>Dairy Products</a></li>
+        <li><a>Honey & Herbs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Artisan Store</h4>
+      <ul>
+        <li><a>Pottery & Ceramics</a></li>
+        <li><a>Handloom Textiles</a></li>
+        <li><a>Woodcraft</a></li>
+        <li><a>Jewellery</a></li>
+        <li><a>Paintings & Art</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a>About Us</a></li>
+        <li><a>Become a Seller</a></li>
+        <li><a>Blog</a></li>
+        <li><a>Contact</a></li>
+        <li><a>Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Raitha Bandhu. Made with ❤️ for rural India.</span>
+    <span>🇮🇳 India · English</span>
+  </div>
+</footer>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-state">
+      <div class="empty-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add some fresh produce or artisan goods!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span class="amount" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="checkout()">
+      Proceed to Checkout →
+    </button>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-tabs" id="modalTabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Sign In</button>
+      <button class="modal-tab" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Phone Number / Email</label>
+        <input type="text" placeholder="Enter your phone or email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="closeAllModals();showToast('✅ Welcome back!')">Sign In</button>
+      <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-light)">
+        New here? <a style="color:var(--green-primary);cursor:pointer;font-weight:600" onclick="switchTab('register')">Create an account</a>
+      </p>
+    </div>
+
+    <div id="registerForm" style="display:none">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="First name" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Last name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" />
+      </div>
+      <div class="form-group">
+        <label>I am a...</label>
+        <select>
+          <option>Buyer</option>
+          <option>Farmer</option>
+          <option>Rural Artisan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="Create a password" />
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px" onclick="closeAllModals();showToast('🎉 Account created! Welcome to Raitha Bandhu!')">Create Account</button>
+    </div>
+
+    <div id="sellForm" style="display:none">
+      <h3 style="margin-bottom:20px;color:var(--green-dark);font-size:22px">Join as a Seller</h3>
+      <div class="form-group">
+        <label>Full Name / Business Name</label>
+        <input type="text" placeholder="Your name or farm/craft name" />
+      </div>
+      <div class="form-group">
+        <label>I sell...</label>
+        <select>
+          <option>Farm Produce (Farmer)</option>
+          <option>Handcrafted Goods (Artisan)</option>
+          <option>Both</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Village / City</label>
+          <input type="text" placeholder="Your location" />
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <select>
+            <option>Karnataka</option>
+            <option>Telangana</option>
+            <option>Andhra Pradesh</option>
+            <option>Tamil Nadu</option>
+            <option>Maharashtra</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 XXXXX XXXXX" />
+      </div>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;margin-top:8px" onclick="closeAllModals();showToast('🌾 Application submitted! We\'ll contact you within 24 hours.')">Submit Application</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast">✅ Done!</div>
+
+<script src="script.js"></script>
+</body>
+</html>
